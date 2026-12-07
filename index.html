@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimukthi Herath — Portfolio</title>
+<meta name="description" content="Vimukthi Herath — Computer Science undergraduate at SLIIT, into DevOps, Linux systems, backend engineering and project management.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vimukthi Herath — Portfolio">
+<meta property="og:description" content="Computer Science undergraduate at SLIIT. DevOps, Linux systems, backend engineering and project management.">
+<meta property="og:image" content="https://vimukthiherath.github.io/assets/og.jpg">
+<meta property="og:url" content="https://vimukthiherath.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f3a9bd'/><text x='50' y='66' font-size='46' font-weight='700' text-anchor='middle' fill='%230c0a14' font-family='sans-serif'>VH</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:200;pointer-events:none}
+.loader svg.cover{position:absolute;inset:0;width:100%;height:100%}
+.loader .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,84vw);text-align:center}
+.loader .name{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;color:var(--paper);white-space:nowrap;overflow:hidden;padding-bottom:.08em}
+.loader .name .ch{display:inline-block}
+.loader .bar{position:relative;margin:28px auto 0;width:min(340px,70vw);height:2px;background:rgba(241,232,216,.14);border-radius:2px;overflow:hidden}
+.loader .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--sakura),var(--gold));transform-origin:left;transform:scaleX(0)}
+.loader .pct{margin-top:14px;font-size:.72rem;letter-spacing:.3em;color:var(--paper-dim)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#140f24}
+.hero .layer{position:absolute;left:0;right:0;will-change:transform}
+.sky{inset:0;background:radial-gradient(120% 70% at 50% 78%, #f6b79a 0%, #d98a91 18%, #8b6496 38%, #3b2c5c 62%, #161129 100%)}
+.stars{inset:0 0 40% 0;opacity:.55;background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 72% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 26%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 55% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 32%,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 92% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 4% 6%,#fff 50%,transparent 51%)}
+.sun{left:50%;top:22%;width:min(62vw,620px);aspect-ratio:1;margin-left:calc(min(62vw,620px) / -2);border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #fff3e2 0%, #ffd9bd 42%, #f6b393 62%, rgba(246,179,147,0) 71%);
+  filter:drop-shadow(0 0 80px rgba(255,200,170,.55))}
+.hero svg.mtn{position:absolute;left:0;width:100%;display:block}
+.m1,.m2,.m3,.m4{top:0;bottom:-45vh}
+.m1{filter:blur(.6px)}
+.hero .m1 svg.mtn,.hero .m2 svg.mtn,.hero .m3 svg.mtn,.hero .m4 svg.mtn{top:0;height:calc(100% - 45vh)}
+.mist{left:-10%;right:-10%;height:30vh;border-radius:50%;background:radial-gradient(closest-side, rgba(240,210,220,.38), rgba(240,210,220,0))}
+.mist.a{bottom:24vh}
+.mist.b{bottom:6vh;background:radial-gradient(closest-side, rgba(200,180,220,.28), rgba(200,180,220,0))}
+.title-back{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:"Shippori Mincho",var(--serif);font-weight:800;
+  font-size:clamp(64px,17.5vw,300px);line-height:.8;letter-spacing:-.02em;color:rgba(255,240,230,.92);
+  text-shadow:0 0 60px rgba(255,190,170,.35);white-space:nowrap;user-select:none}
+.title-back .ch{display:inline-block;will-change:transform}
+.avatar-wrap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(70vh,760px);aspect-ratio:891/1400;will-change:transform}
+.avatar-wrap img{width:100%;height:100%;object-fit:contain;object-position:bottom;
+  filter:drop-shadow(0 0 2px rgba(255,220,200,.55)) drop-shadow(0 -10px 50px rgba(255,190,160,.35)) saturate(.95) contrast(1.03)}
+.fog-front{left:0;right:0;bottom:0;height:34vh;background:linear-gradient(180deg,rgba(12,10,20,0) 0%, rgba(12,10,20,.85) 60%, var(--ink) 100%)}
+.tree{position:absolute;inset:0;pointer-events:none}
+.tree canvas{width:100%;height:100%;display:block}
+.hero-ui{position:absolute;inset:0;pointer-events:none;z-index:5}
+.hero-bottom{position:absolute;left:clamp(18px,4vw,54px);right:clamp(18px,4vw,54px);bottom:5vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero-bottom .meta{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dim);line-height:2}
+.hero-bottom .meta strong{color:var(--paper);font-weight:500}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.65rem;letter-spacing:.3em;color:var(--paper-dim)}
+.scroll-cue i{width:1px;height:56px;background:linear-gradient(var(--paper),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* split-flap */
+.flap{display:inline-flex;gap:3px}
+.flap .cell{position:relative;width:1.05em;height:1.45em;border-radius:3px;background:linear-gradient(#211b33 0 49%, #120e1e 51% 100%);
+  color:var(--paper);font-family:"Shippori Mincho",var(--serif);font-weight:700;display:grid;place-items:center;font-size:clamp(14px,1.55vw,22px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 6px 14px rgba(0,0,0,.35);perspective:200px;overflow:hidden}
+.flap .cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6);z-index:2}
+.flap .cell.flip span{animation:flip .09s linear}
+.flap .cell.space{background:transparent;box-shadow:none;width:.5em}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.hero-flap{position:absolute;left:0;right:0;bottom:16vh;display:flex;justify-content:center}
+
+/* ---------- about ---------- */
+.about{position:relative;height:100vh;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.about .inner{width:100%;display:flex;flex-direction:column;align-items:center}
+.about .eyebrow{margin-bottom:5vh}
+.reveal-text{max-width:min(980px,90vw);margin:0 auto;font-family:var(--serif);font-size:clamp(1.5rem,2.9vw,2.7rem);line-height:1.25;font-weight:500}
+.reveal-text p{will-change:transform,opacity,filter}
+.reveal-text p + p{margin-top:.9em}
+.reveal-text .hl{color:var(--sakura);font-style:italic}
+
+/* ---------- project categories ---------- */
+.projects{padding-top:18vh;padding-bottom:12vh}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:8vh}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;perspective:1200px}
+.cat{
+  --rx:0deg;--ry:0deg;
+  grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:20px;padding:14px 14px 24px;
+  background:linear-gradient(160deg,#1f1933 0%,#14101f 60%,#0f0c18 100%);border:1px solid rgba(216,180,108,.2);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;
+  min-height:440px;
+}
+.cat:nth-child(4),.cat:nth-child(5){grid-column:span 3}
+.cat .art{flex:1 1 auto;min-height:220px}
+.cat:hover{border-color:rgba(243,169,189,.6);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.cat:hover .orb{transform:translate(-18px,12px) scale(1.12)}
+.cat .info{padding:22px 10px 0}
+.cat .count{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cat h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,2.8vw,2.7rem);line-height:1;margin:10px 0 10px}
+.cat p{color:var(--paper-dim);font-size:.92rem;line-height:1.6}
+.cat .go{margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sakura)}
+.cat .go i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,169,189,.4);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s,color .3s}
+.cat:hover .go i{transform:rotate(-45deg);background:var(--sakura);color:var(--ink)}
+@media (max-width:980px){.cats{grid-template-columns:1fr 1fr}.cat,.cat:nth-child(4),.cat:nth-child(5){grid-column:span 1}.cat:nth-child(5){grid-column:span 2}}
+@media (max-width:620px){.cats{grid-template-columns:1fr}.cat,.cat:nth-child(5){grid-column:span 1}.cat{min-height:380px}}
+
+/* ---------- volunteering timeline ---------- */
+.vol{position:relative;padding-top:18vh;padding-bottom:12vh}
+.vol-head{margin-bottom:10vh}
+.timeline{position:relative;padding-left:clamp(28px,5vw,70px)}
+.timeline .rail{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.timeline .rail i{position:absolute;inset:0;background:linear-gradient(var(--sakura),var(--gold));transform-origin:top;transform:scaleY(0);border-radius:2px}
+.v-item{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);padding-bottom:16vh}
+.v-item:last-child{padding-bottom:4vh}
+.v-dot{position:absolute;left:calc(-1 * clamp(28px,5vw,70px) + 0px);top:10px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--paper-dim);transition:background .4s,border-color .4s,box-shadow .4s}
+.v-item.on .v-dot{background:var(--sakura);border-color:var(--sakura);box-shadow:0 0 0 6px rgba(243,169,189,.15)}
+.v-side{position:sticky;top:18vh;align-self:start}
+.v-tag{display:inline-block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:99px;border:1px solid rgba(243,169,189,.4);color:var(--sakura);margin-bottom:18px}
+.v-side h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1}
+.v-when{margin-top:14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
+.v-role{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.v-role:last-of-type{border-bottom:0}
+.v-role h4{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.v-role .t{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.v-role ul{list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--paper-dim);line-height:1.7;font-size:.96rem}
+.v-role li{padding-left:20px;position:relative}
+.v-role li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:1px;background:var(--sakura)}
+.v-photos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:10px}
+.v-photos .ph{grid-column:span 3;aspect-ratio:4/3;border-radius:14px;overflow:hidden;position:relative;clip-path:inset(100% 0 0 0 round 14px)}
+.v-photos.n3 .ph:first-child{grid-column:span 6;aspect-ratio:16/8}
+.v-photos.n1 .ph{grid-column:span 6;aspect-ratio:16/10}
+.v-photos .ph.portrait{grid-column:span 3;aspect-ratio:3/4}
+.v-photos .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.ph.missing{border:1px dashed rgba(241,232,216,.25);background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,rgba(255,255,255,.045) 12px 24px);display:grid;place-items:center}
+.ph.missing span{font-size:.72rem;letter-spacing:.12em;color:var(--paper-dim);text-align:center;padding:10px}
+@media (max-width:860px){.v-item{grid-template-columns:1fr}.v-side{position:relative;top:0}}
+
+/* ---------- certifications ---------- */
+.certs{padding-top:18vh;padding-bottom:12vh;overflow:hidden}
+.cert-list{margin-top:8vh;border-top:1px solid var(--line)}
+.cert{
+  display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,380px);gap:clamp(18px,3vw,48px);align-items:center;
+  padding:34px 0;border-bottom:1px solid var(--line);position:relative;
+}
+.cert::before{content:"";position:absolute;inset:0 -2vw;background:linear-gradient(90deg,rgba(243,169,189,.07),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none;border-radius:16px}
+.cert:hover::before{opacity:1}
+.cert .n{font-family:var(--serif);font-size:1.3rem;color:var(--sakura)}
+.cert h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.02;transition:transform .5s var(--ease)}
+.cert:hover h3{transform:translateX(10px)}
+.cert .meta{margin-top:12px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cert .note{margin-top:12px;color:var(--paper-dim);line-height:1.7;font-size:.95rem;max-width:520px}
+.cert-img{
+  --mx:50%;--my:50%;--rx:0deg;--ry:0deg;--o:0;
+  position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;isolation:isolate;
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s var(--ease);
+  box-shadow:0 20px 50px rgba(0,0,0,.45);background:#1a1529;
+}
+.cert-img:hover{transition:transform .08s linear}
+.cert-img .cbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5) saturate(1.2)}
+.cert-img img{position:relative;width:100%;height:100%;object-fit:contain;padding:14px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+.cert-img::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(var(--o) * .55);
+  background:repeating-linear-gradient(115deg,#ff7ab8 0%,#ffd36e 8%,#7bffcc 16%,#6ec9ff 24%,#c58bff 32%,#ff7ab8 40%);background-size:300% 300%;background-position:var(--mx) var(--my)}
+.cert-img::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--o);
+  background:radial-gradient(farthest-corner circle at var(--mx) var(--my), rgba(255,255,255,.5) 0%, rgba(255,255,255,.06) 30%, transparent 60%);mix-blend-mode:overlay}
+.cert-img.missing{border:1px dashed rgba(241,232,216,.25);background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,rgba(255,255,255,.045) 12px 24px);display:grid;place-items:center}
+.cert-img.missing span{font-size:.72rem;letter-spacing:.12em;color:var(--paper-dim);position:relative;z-index:4}
+@media (max-width:860px){.cert{grid-template-columns:1fr}.cert .n{display:none}}
+
+/* ---------- dock ---------- */
+.tools{padding:6vh 0 24vh;text-align:center}
+.tools .label{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:28px}
+.dock{display:inline-flex;align-items:flex-end;gap:8px;padding:10px 12px;height:84px;border-radius:22px;background:rgba(30,25,48,.6);border:1px solid var(--line);backdrop-filter:blur(12px);max-width:96vw}
+.dock .it{--s:1;width:calc(46px * var(--s));height:calc(46px * var(--s));flex:0 0 auto;border-radius:calc(12px * var(--s));display:grid;place-items:center;font-weight:700;font-size:calc(13px * var(--s));
+  background:var(--bg,#2a2340);color:var(--fg,#fff);position:relative;transition:width .12s,height .12s,font-size .12s;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.35)}
+.dock .it::after{content:attr(data-n);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);background:var(--paper);color:var(--ink);font-size:.7rem;font-weight:500;padding:5px 10px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.dock .it:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:980px){.dock{flex-wrap:wrap;height:auto;justify-content:center}.dock .it{--s:1!important}}
+
+@media (max-width:760px){
+  .hero-bottom .meta{display:none}
+  .hero-bottom{justify-content:center}
+  .hero-flap{bottom:19vh}
+  .flap .cell{font-size:13px}
+  .avatar-wrap{height:62vh}
+}
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" id="loader">
+  <svg class="cover" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="coverPath" fill="#0c0a14" d="M0,0 L100,0 L100,100 Q50,100 0,100 Z"/></svg>
+  <div class="box">
+    <div class="name" id="loadName">Vimukthi Herath</div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <div class="pct" id="loadPct">0%</div>
+  </div>
+</div>
+
+<canvas id="petals"></canvas>
+
+<nav class="nav">
+  <a href="#top" class="brand">Vimukthi Herath</a>
+  <ul>
+    <li><a href="#about" data-roll>About</a></li>
+    <li><a href="#projects" data-roll>Projects</a></li>
+    <li><a href="#volunteering" data-roll>Volunteering</a></li>
+    <li><a href="#certifications" data-roll>Certifications</a></li>
+    <li class="keep"><a href="#contact" class="cta" data-roll>Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1 class="sr-only">Vimukthi Herath — Computer Science undergraduate, DevOps and backend</h1>
+  <div class="layer sky"></div>
+  <div class="layer stars"></div>
+  <div class="layer sun" id="sun"></div>
+  <div class="layer m1" id="m1"></div>
+  <div class="title-back" id="titleBack" aria-hidden="true">VIMUKTHI</div>
+  <div class="layer m2" id="m2"></div>
+  <div class="layer mist a" id="mistA"></div>
+  <div class="avatar-wrap" id="avatar"><img src="assets/avatar.webp" alt="Vimukthi Herath"></div>
+  <div class="layer m3" id="m3"></div>
+  <div class="layer mist b" id="mistB"></div>
+  <div class="layer m4" id="m4"></div>
+  <div class="layer fog-front"></div>
+  <div class="tree" id="treeL"><canvas></canvas></div>
+  <div class="tree" id="treeR"><canvas></canvas></div>
+  <div class="hero-ui">
+    <div class="hero-flap"><div class="flap" id="roleFlap"></div></div>
+    <div class="hero-bottom">
+      <div class="meta">Based in <strong>Sri Lanka</strong><br>Computer Science · <strong>SLIIT</strong></div>
+      <div class="scroll-cue">SCROLL<i></i></div>
+      <div class="meta" style="text-align:right">AWS Certified<br><strong>Cloud Practitioner</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about wrap" id="about">
+  <div class="inner">
+    <div class="eyebrow">About me</div>
+    <div class="reveal-text" id="revealText">
+      <p>Computer Science undergraduate at SLIIT, passionate about <span class="hl">DevOps, Linux systems, backend engineering</span> and project management.</p>
+      <p>I enjoy working close to the infrastructure: automation, containerization, CI/CD and everything in between.</p>
+      <p>I naturally lean towards leadership, I'm a quick learner, and I'm always looking to grow in places where <span class="hl">technology meets real-world impact.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects wrap" id="projects">
+  <div class="proj-head">
+    <div>
+      <div class="eyebrow up">Projects</div>
+      <h2 class="h2 up">Things I've<br><em>built.</em></h2>
+    </div>
+    <p class="lead up">Sorted into five groups. Pick one to see every project in it.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<!-- VOLUNTEERING -->
+<section class="vol wrap" id="volunteering">
+  <div class="vol-head">
+    <div class="eyebrow up">Outside of my coursework</div>
+    <h2 class="h2 up">Volunteering<br><em>journey.</em></h2>
+  </div>
+  <div class="timeline" id="timeline"><div class="rail"><i id="railFill"></i></div></div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs wrap" id="certifications">
+  <div class="eyebrow up">Certifications</div>
+  <h2 class="h2 up">Certificates<br><em>& awards.</em></h2>
+  <div class="cert-list" id="certList"></div>
+</section>
+
+<section class="tools">
+  <div class="label">Tools I work with</div>
+  <div class="dock" id="dock"></div>
+</section>
+</main>
+
+<footer id="contact"></footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+/* =================================================================
+   HERO MOUNTAINS
+   ================================================================= */
+[
+  ["#m1", { seed: 11, base: 560, amp: 240, rough: 0.55, top: "#b796b4", bottom: "#8c739e", peaks: 5 }],
+  ["#m2", { seed: 23, base: 660, amp: 200, rough: 0.56, top: "#6d5786", bottom: "#4a3b66", peaks: 6 }],
+  ["#m3", { seed: 37, base: 790, amp: 150, rough: 0.58, top: "#2a2142", bottom: "#1a1530", peaks: 4 }],
+  ["#m4", { seed: 51, base: 860, amp: 110, rough: 0.6, top: "#120e1f", bottom: "#0c0a14", peaks: 3 }]
+].forEach(([sel, o]) =>
+{
+  const el = $(sel);
+  el.innerHTML = ridgeSVG(o);
+  // solid fill under the ridge so the layer can slide up without leaving a gap
+  el.style.background = `linear-gradient(to bottom, transparent calc(100% - 45vh - 1px), ${o.bottom} calc(100% - 45vh - 1px))`;
+});
+
+/* =================================================================
+   SAKURA TREES (drawn once)
+   ================================================================= */
+function drawTree(container, side)
+{
+  const cv = container.querySelector("canvas");
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = container.clientWidth;
+  const H = container.clientHeight;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const r = rng(side === "left" ? 7 : 19);
+  const blossoms = [];
+  const cols = ["#fbd3de", "#f6b3c6", "#ef98b1", "#fde6ec", "#e57c9b"];
+
+  function branch(x, y, len, ang, wid, depth)
+  {
+    const x2 = x + Math.cos(ang) * len;
+    const y2 = y + Math.sin(ang) * len;
+    const cx = (x + x2) / 2 + (r() - 0.5) * len * 0.35;
+    const cy = (y + y2) / 2 + (r() - 0.5) * len * 0.35;
+    ctx.strokeStyle = "#110c18";
+    ctx.lineWidth = wid;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(cx, cy, x2, y2);
+    ctx.stroke();
+
+    if (depth <= 2)
+    {
+      blossoms.push([x2, y2]);
+    }
+    if (depth === 0)
+    {
+      return;
+    }
+
+    const n = depth > 5 ? 2 : 2 + (r() < 0.45 ? 1 : 0);
+    for (let i = 0; i < n; i++)
+    {
+      const spread = 0.35 + r() * 0.55;
+      const na = ang + (i - (n - 1) / 2) * spread + (r() - 0.5) * 0.3;
+      branch(x2, y2, len * (0.68 + r() * 0.16), na, Math.max(0.6, wid * 0.66), depth - 1);
+    }
+  }
+
+  const s = Math.min(H / 900, W / 1100);
+  if (side === "left")
+  {
+    branch(W * 0.03, H * 1.02, 150 * s, -1.22, 22 * s, 8);
+  }
+  else
+  {
+    branch(W + 10, H * 0.06, 140 * s, Math.PI + 0.42, 16 * s, 8);
+  }
+
+  blossoms.forEach(([x, y]) =>
+  {
+    const count = 3 + Math.floor(r() * 6);
+    for (let i = 0; i < count; i++)
+    {
+      const rad = (1.6 + r() * 4) * Math.max(0.75, s);
+      ctx.globalAlpha = 0.5 + r() * 0.5;
+      ctx.fillStyle = cols[Math.floor(r() * cols.length)];
+      ctx.beginPath();
+      ctx.arc(x + (r() - 0.5) * 26 * s, y + (r() - 0.5) * 22 * s, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+  return blossoms;
+}
+
+function buildTrees()
+{
+  const pts = [...drawTree($("#treeL"), "left"), ...drawTree($("#treeR"), "right")];
+  Petals.setSpawn(pts);
+}
+buildTrees();
+
+/* =================================================================
+   SPLIT-FLAP ROLES
+   ================================================================= */
+const FLAP_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const roleFlap = $("#roleFlap");
+for (let i = 0; i < 16; i++)
+{
+  const c = document.createElement("div");
+  c.className = "cell";
+  c.innerHTML = "<span> </span>";
+  roleFlap.appendChild(c);
+}
+function flapTo(text)
+{
+  const cells = [...roleFlap.children];
+  const target = text.padEnd(cells.length, " ");
+  cells.forEach((cell, i) =>
+  {
+    const span = cell.firstChild;
+    const goal = target[i];
+    cell.classList.toggle("space", goal === " " && i > 0 && i < text.length);
+    let idx = FLAP_CHARS.indexOf(span.textContent);
+    const goalIdx = Math.max(0, FLAP_CHARS.indexOf(goal));
+    clearInterval(cell._t);
+    if (idx === goalIdx)
+    {
+      return;
+    }
+    let steps = 0;
+    cell._t = setInterval(() =>
+    {
+      idx = (idx + 1) % FLAP_CHARS.length;
+      steps++;
+      if (steps > 10 + i * 1.5)
+      {
+        idx = goalIdx;
+      }
+      span.textContent = FLAP_CHARS[idx];
+      cell.classList.remove("flip");
+      void cell.offsetWidth;
+      cell.classList.add("flip");
+      if (idx === goalIdx)
+      {
+        clearInterval(cell._t);
+      }
+    }, 45);
+  });
+}
+let roleIdx = 0;
+function nextRole()
+{
+  flapTo(ROLES[roleIdx % ROLES.length]);
+  roleIdx++;
+}
+
+/* =================================================================
+   PROJECT CATEGORY CARDS
+   ================================================================= */
+const cats = $("#cats");
+CATEGORIES.forEach((c, i) =>
+{
+  const n = c.projects.length;
+  const a = document.createElement("a");
+  a.className = "cat";
+  a.href = "projects.html?c=" + c.id;
+  a.setAttribute("data-wipe", "");
+  a.innerHTML = `
+    ${artHTML(c.art, 300 + i * 13)}
+    <div class="info">
+      <div class="count">${n ? n + " project" + (n === 1 ? "" : "s") : "Coming soon"}</div>
+      <h3>${c.name}</h3>
+      <p>${c.blurb}</p>
+      <div class="go">View ${c.name} <i>→</i></div>
+    </div>`;
+  cats.appendChild(a);
+
+  a.addEventListener("pointermove", e =>
+  {
+    const r = a.getBoundingClientRect();
+    a.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 8 + "deg");
+    a.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 8 + "deg");
+  });
+  a.addEventListener("pointerleave", () =>
+  {
+    a.style.setProperty("--rx", "0deg");
+    a.style.setProperty("--ry", "0deg");
+  });
+});
+
+/* =================================================================
+   VOLUNTEERING TIMELINE
+   ================================================================= */
+function photoHTML(folder, file)
+{
+  // shows the photo if it exists, otherwise a labelled placeholder
+  return `<div class="ph"><img src="assets/${folder}/${file}" alt=""
+    onload="if(this.naturalHeight>this.naturalWidth)this.parentElement.classList.add('portrait')"
+    onerror="this.parentElement.classList.add('missing');this.outerHTML='<span>Add photo:<br>assets/${folder}/${file}</span>'"></div>`;
+}
+
+const timeline = $("#timeline");
+VOLUNTEERING.forEach(v =>
+{
+  const item = document.createElement("div");
+  item.className = "v-item";
+  item.innerHTML = `
+    <span class="v-dot"></span>
+    <div class="v-side">
+      <span class="v-tag">${v.tag}</span>
+      <h3>${v.org}</h3>
+      ${v.when ? `<div class="v-when">${v.when}</div>` : ""}
+    </div>
+    <div class="v-body">
+      ${v.roles.map(r => `
+        <div class="v-role">
+          <h4>${r.title}</h4>
+          <div class="t">${r.time}</div>
+          <ul>${r.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>`).join("")}
+      <div class="v-photos n${Math.min(v.photos.length, 3)}">${v.photos.map(p => photoHTML("photos", p)).join("")}</div>
+    </div>`;
+  timeline.appendChild(item);
+});
+
+/* =================================================================
+   CERTIFICATIONS
+   ================================================================= */
+const certList = $("#certList");
+CERTS.forEach((c, i) =>
+{
+  const row = document.createElement("div");
+  row.className = "cert";
+  row.innerHTML = `
+    <div class="n">${String(i + 1).padStart(2, "0")}</div>
+    <div>
+      <h3>${c.name}</h3>
+      <div class="meta">${c.issuer} · ${c.date}</div>
+      <p class="note">${c.note}</p>
+    </div>
+    <div class="cert-img"><div class="cbg" style="background-image:url('assets/certs/${c.img}')"></div><img src="assets/certs/${c.img}" alt="${c.name} certificate"
+      onerror="this.parentElement.classList.add('missing');this.outerHTML='<span>Add image: assets/certs/${c.img}</span>'"></div>`;
+  certList.appendChild(row);
+
+  const img = $(".cert-img", row);
+  img.addEventListener("pointermove", e =>
+  {
+    const r = img.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    img.style.setProperty("--mx", x * 100 + "%");
+    img.style.setProperty("--my", y * 100 + "%");
+    img.style.setProperty("--rx", (0.5 - y) * 14 + "deg");
+    img.style.setProperty("--ry", (x - 0.5) * 14 + "deg");
+    img.style.setProperty("--o", 1);
+  });
+  img.addEventListener("pointerleave", () =>
+  {
+    img.style.setProperty("--rx", "0deg");
+    img.style.setProperty("--ry", "0deg");
+    img.style.setProperty("--o", 0);
+  });
+});
+
+/* =================================================================
+   DOCK
+   ================================================================= */
+const dock = $("#dock");
+TOOLS.forEach(([name, ab, bg, fg]) =>
+{
+  const it = document.createElement("div");
+  it.className = "it";
+  it.dataset.n = name;
+  it.textContent = ab;
+  it.style.setProperty("--bg", bg);
+  it.style.setProperty("--fg", fg);
+  dock.appendChild(it);
+});
+const dockItems = $$(".it", dock);
+if (finePointer && innerWidth > 980)
+{
+  dock.addEventListener("pointermove", e =>
+  {
+    dockItems.forEach(it =>
+    {
+      const r = it.getBoundingClientRect();
+      const d = Math.abs(e.clientX - (r.left + r.width / 2));
+      it.style.setProperty("--s", (1 + Math.max(0, 1 - d / 150) ** 2 * 0.9).toFixed(3));
+    });
+  });
+  dock.addEventListener("pointerleave", () => dockItems.forEach(it => it.style.setProperty("--s", 1)));
+}
+
+/* in-page nav links */
+$$('.nav a[href^="#"]:not([href="#contact"])').forEach(a =>
+{
+  a.addEventListener("click", e =>
+  {
+    const t = $(a.getAttribute("href"));
+    if (t)
+    {
+      e.preventDefault();
+      scrollToTarget(t);
+    }
+  });
+});
+
+const tb = $("#titleBack");
+tb.innerHTML = [...tb.textContent].map(c => `<span class="ch">${c}</span>`).join("");
+
+/* =================================================================
+   SCROLL ANIMATIONS
+   ================================================================= */
+function setupScroll()
+{
+  // hero: pinned parallax
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=110%", scrub: 1, pin: true, anticipatePin: 1 } })
+    .to("#sun", { yPercent: 38, scale: 0.85, ease: "none" }, 0)
+    .to("#m1", { yPercent: 6, ease: "none" }, 0)
+    .to("#m2", { yPercent: -4, ease: "none" }, 0)
+    .to("#m3", { yPercent: -14, scale: 1.1, transformOrigin: "50% 100%", ease: "none" }, 0)
+    .to("#m4", { yPercent: -24, scale: 1.25, transformOrigin: "50% 100%", ease: "none" }, 0)
+    .to("#mistA", { yPercent: -60, opacity: 0.2, ease: "none" }, 0)
+    .to("#mistB", { yPercent: -120, ease: "none" }, 0)
+    .to("#avatar", { yPercent: -8, scale: 0.92, ease: "none" }, 0)
+    .to(".title-back .ch", { yPercent: i => -40 - Math.abs(i - 3.5) * 22, opacity: 0, stagger: { each: 0.02, from: "center" }, ease: "none" }, 0)
+    .to("#treeL", { xPercent: -30, ease: "none" }, 0)
+    .to("#treeR", { xPercent: 30, ease: "none" }, 0)
+    .to(".hero-ui", { opacity: 0, ease: "none" }, 0);
+
+  // about: paragraphs reveal one after another in the middle of the screen
+  const paras = $$("#revealText p");
+  gsap.set(paras, { opacity: 0, y: 60, filter: "blur(10px)" });
+  const aboutTl = gsap.timeline({
+    scrollTrigger: { trigger: ".about", start: "top top", end: "+=" + paras.length * 70 + "%", scrub: 0.8, pin: true }
+  });
+  paras.forEach((p, i) =>
+  {
+    // dim the earlier paragraphs a little so the new one stands out
+    if (i > 0)
+    {
+      aboutTl.to(paras.slice(0, i), { opacity: 0.4, duration: 0.6, ease: "none" }, "reveal" + i);
+    }
+    aboutTl.to(p, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power2.out" }, i > 0 ? "reveal" + i : 0);
+    aboutTl.to({}, { duration: 0.5 });
+  });
+  // end with everything fully readable
+  aboutTl.to(paras, { opacity: 1, duration: 0.6, ease: "none" });
+
+  fadeUps();
+
+  // project category cards rise in
+  gsap.from(".cat", {
+    y: 90, rotateX: -12, opacity: 0, stagger: 0.1, duration: 1.2, ease: "expo.out", clearProps: "transform",
+    scrollTrigger: { trigger: "#cats", start: "top 85%" }
+  });
+
+  // timeline rail draws as you scroll
+  gsap.to("#railFill", {
+    scaleY: 1, ease: "none",
+    scrollTrigger: { trigger: "#timeline", start: "top 60%", end: "bottom 60%", scrub: true }
+  });
+  $$(".v-item").forEach(item =>
+  {
+    ScrollTrigger.create({ trigger: item, start: "top 60%", onToggle: s => item.classList.toggle("on", s.isActive || s.progress > 0), end: "bottom 60%" });
+    gsap.from($$(".v-side > *", item), { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: "power3.out", scrollTrigger: { trigger: item, start: "top 75%" } });
+    gsap.from($$(".v-role", item), { y: 50, opacity: 0, stagger: 0.12, duration: 1, ease: "power3.out", scrollTrigger: { trigger: item, start: "top 70%" } });
+    $$(".ph", item).forEach((ph, i) =>
+    {
+      gsap.to(ph, { clipPath: "inset(0% 0 0 0 round 14px)", duration: 1.3, delay: i * 0.08, ease: "expo.inOut", scrollTrigger: { trigger: ph, start: "top 88%" } });
+      const img = ph.querySelector("img");
+      if (img)
+      {
+        gsap.to(img, { scale: 1, duration: 1.6, delay: i * 0.08, ease: "expo.out", scrollTrigger: { trigger: ph, start: "top 88%" } });
+      }
+    });
+  });
+
+  // certificate rows slide in
+  $$(".cert").forEach(row =>
+  {
+    gsap.from([$(".n", row), row.children[1]], { x: -40, opacity: 0, stagger: 0.08, duration: 1, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: row, start: "top 85%" } });
+    gsap.from($(".cert-img", row), { x: 80, rotateY: -18, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform", scrollTrigger: { trigger: row, start: "top 85%" } });
+  });
+
+  buildFooter();
+  magnetic();
+  ScrollTrigger.refresh();
+  petalZones(() => innerHeight * 1.5);
+}
+
+/* =================================================================
+   INTRO
+   ================================================================= */
+function heroIn(tl)
+{
+  return tl
+    .from("#avatar", { yPercent: 25, opacity: 0, duration: 1.4, ease: "expo.out" }, "hero")
+    .from(".title-back .ch", { yPercent: 110, opacity: 0, stagger: 0.05, duration: 1.1, ease: "expo.out" }, "<0.1")
+    .from(["#m3", "#m4"], { yPercent: 18, duration: 1.4, ease: "expo.out" }, "<")
+    .from("#treeL", { xPercent: -40, opacity: 0, duration: 1.4, ease: "expo.out" }, "<")
+    .from("#treeR", { xPercent: 40, opacity: 0, duration: 1.4, ease: "expo.out" }, "<")
+    .from(".hero-bottom", { opacity: 0, y: 20, duration: 0.9 }, "<0.4")
+    .from(".nav", { opacity: 0, duration: 0.9, clearProps: "opacity" }, "<");
+}
+
+function start()
+{
+  document.body.classList.remove("loading");
+  lenis && lenis.start();
+  nextRole();
+  setInterval(nextRole, 3200);
+  if (location.hash && $(location.hash))
+  {
+    lenis ? lenis.scrollTo($(location.hash), { immediate: true }) : $(location.hash).scrollIntoView();
+  }
+}
+
+/* loader: name rises in and the bar follows real image loading */
+const loadState = { v: 0 };
+const skipLoader = reduced || Wipe.cameByWipe || location.hash;
+if (!skipLoader)
+{
+  const ln = $("#loadName");
+  ln.innerHTML = [...ln.textContent].map(c => c === " " ? " " : `<span class="ch">${c}</span>`).join("");
+  gsap.set("#loadName .ch", { y: "110%" });
+  gsap.to("#loadName .ch", { y: "0%", stagger: 0.035, duration: 0.9, ease: "expo.out", overwrite: true });
+
+  const imgs = [...document.images];
+  const paint = () =>
+  {
+    $("#loadBar").style.transform = `scaleX(${loadState.v / 100})`;
+    $("#loadPct").textContent = Math.round(loadState.v) + "%";
+  };
+  const track = () =>
+  {
+    const done = imgs.filter(i => i.complete).length;
+    const target = 10 + (imgs.length ? done / imgs.length : 1) * 80;
+    if (target > loadState.v)
+    {
+      gsap.to(loadState, { v: target, duration: 0.5, ease: "power2.out", onUpdate: paint, overwrite: true });
+    }
+  };
+  imgs.forEach(i => { if (!i.complete) { i.addEventListener("load", track); i.addEventListener("error", track); } });
+  track();
+}
+else
+{
+  $("#loader .box").style.display = "none";
+}
+
+window.addEventListener("load", () =>
+{
+  buildTrees();
+  setupScroll();
+  lenis && lenis.stop();
+
+  // skip the long intro when arriving from another page or with a #link
+  if (reduced || Wipe.cameByWipe || location.hash)
+  {
+    $("#loader").remove();
+    start();
+    if (Wipe.cameByWipe)
+    {
+      Wipe.reveal();
+    }
+    return;
+  }
+
+  const tl = gsap.timeline({ onComplete: () => { $("#loader").remove(); } });
+  tl.to(loadState, {
+      v: 100, duration: 0.8, ease: "power2.inOut", overwrite: true, delay: 0.5,
+      onUpdate: () =>
+      {
+        $("#loadBar").style.transform = `scaleX(${loadState.v / 100})`;
+        $("#loadPct").textContent = Math.round(loadState.v) + "%";
+      }
+    })
+    .to("#loadName .ch", { y: "-110%", stagger: 0.025, duration: 0.6, ease: "power3.in" }, "+=0.15")
+    .to([".loader .bar", ".loader .pct"], { opacity: 0, duration: 0.4 }, "<")
+    .to("#coverPath", { attr: { d: "M0,0 L100,0 L100,60 Q50,20 0,60 Z" }, duration: 0.55, ease: "power2.in" })
+    .to("#coverPath", { attr: { d: "M0,0 L100,0 L100,0 Q50,0 0,0 Z" }, duration: 0.45, ease: "power2.out", onComplete: start });
+  heroIn(tl.addLabel("hero", "-=0.55"));
+});
+
+addEventListener("resize", () =>
+{
+  clearTimeout(window.__rzTree);
+  window.__rzTree = setTimeout(buildTrees, 250);
+});
+</script>
+</body>
+</html>

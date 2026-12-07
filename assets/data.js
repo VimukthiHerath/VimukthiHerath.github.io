@@ -43,7 +43,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "A hackathon platform with no server to run. GitHub Pages hosts it, JSON files in the repo are the database and GitHub Actions grades the submissions.",
         tags: ["GitHub Pages", "GitHub Actions", "Python"],
-        link: GH + "/hackathon-portal"
+        link: GH + "/hackathon-portal",
+        cover: "open-hack.png"
       }
     ]
   },

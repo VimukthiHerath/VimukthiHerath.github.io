@@ -87,15 +87,18 @@
 /* ---------- project categories ---------- */
 .projects{padding-top:18vh;padding-bottom:12vh}
 .proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:8vh}
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;perspective:1200px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(232px,1fr));gap:18px;perspective:1200px}
+/* dice-five layout: two on top, DevOps in the middle, two below */
+.cats .cat:nth-child(1){grid-area:1/1/3/2}.cats .cat:nth-child(3){grid-area:1/3/3/4}
+.cats .cat:nth-child(2){grid-area:2/2/4/3}
+.cats .cat:nth-child(4){grid-area:3/1/5/2}.cats .cat:nth-child(5){grid-area:3/3/5/4}
 .cat{
   --rx:0deg;--ry:0deg;
-  grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:20px;padding:14px 14px 24px;
+  position:relative;display:flex;flex-direction:column;border-radius:20px;padding:14px 14px 24px;
   background:linear-gradient(160deg,#1f1933 0%,#14101f 60%,#0f0c18 100%);border:1px solid rgba(216,180,108,.2);
   transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;
-  min-height:440px;
+  min-height:0;
 }
-.cat:nth-child(4),.cat:nth-child(5){grid-column:span 3}
 .cat .art{flex:1 1 auto;min-height:220px}
 .cat:hover{border-color:rgba(243,169,189,.6);box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .cat:hover .orb{transform:translate(-18px,12px) scale(1.12)}
@@ -106,8 +109,10 @@
 .cat .go{margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sakura)}
 .cat .go i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,169,189,.4);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s,color .3s}
 .cat:hover .go i{transform:rotate(-45deg);background:var(--sakura);color:var(--ink)}
-@media (max-width:980px){.cats{grid-template-columns:1fr 1fr}.cat,.cat:nth-child(4),.cat:nth-child(5){grid-column:span 1}.cat:nth-child(5){grid-column:span 2}}
-@media (max-width:620px){.cats{grid-template-columns:1fr}.cat,.cat:nth-child(5){grid-column:span 1}.cat{min-height:380px}}
+@media (max-width:980px){.cats{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:1fr}
+  .cats .cat:nth-child(1){grid-area:1/1/2/3}.cats .cat:nth-child(3){grid-area:1/3/2/5}.cats .cat:nth-child(2){grid-area:2/2/3/4}
+  .cats .cat:nth-child(4){grid-area:3/1/4/3}.cats .cat:nth-child(5){grid-area:3/3/4/5}.cat{min-height:440px}}
+@media (max-width:620px){.cats{grid-template-columns:1fr}.cats .cat:nth-child(n){grid-area:auto}.cat{min-height:400px}}
 
 /* ---------- volunteering timeline ---------- */
 .vol{position:relative;padding-top:18vh;padding-bottom:12vh}

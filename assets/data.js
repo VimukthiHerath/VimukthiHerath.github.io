@@ -19,7 +19,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "Prepares customs data for Sri Lankan clearing and forwarding agents. Upload a shipment's documents and it reads them, checks the numbers and produces ASYCUDA-ready data.",
         tags: ["React", "TypeScript", "Supabase", "AI document reading"],
-        link: GH + "/Trader"
+        link: GH + "/Trader",
+        cover: "tradeflow.svg"
       },
       {
         title: "LankaFix",
@@ -27,7 +28,8 @@ const CATEGORIES = [
         type: "Team project",
         desc: "A local services marketplace that connects people who need a job done with skilled workers across Sri Lanka, with quotations, job tracking and reviews.",
         tags: ["Spring Boot", "React", "PostgreSQL", "Tailwind", "Gemini API"],
-        link: GH + "/Lanka-Fix-SaaS"
+        link: GH + "/Lanka-Fix-SaaS",
+        cover: "lankafix.svg"
       },
       {
         title: "Waypoint",
@@ -35,7 +37,8 @@ const CATEGORIES = [
         type: "Team project · Tech-Triathlon",
         desc: "Delivery planning for a retail group with 120 outlets. Store managers order, a rule engine plans the trips, and drivers keep working even with no signal.",
         tags: ["ASP.NET Core", "React", "PostgreSQL", "PWA", "Docker"],
-        link: GH + "/Curosa_TraceWayPoint"
+        link: GH + "/Curosa_TraceWayPoint",
+        cover: "waypoint.svg"
       },
       {
         title: "Open.Hack",
@@ -60,7 +63,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "A task app running live on a Linux server: three load-balanced backend copies, HTTPS, automatic deploys, live dashboards and cloud backups, all for $7.50 a month.",
         tags: ["Go", "React", "Docker", "Nginx", "GitHub Actions", "Prometheus", "Grafana"],
-        link: GH + "/TaskApp-DevOpsPractice-P1"
+        link: GH + "/TaskApp-DevOpsPractice-P1",
+        cover: "task-manager.svg"
       },
       {
         title: "Jenkins CI/CD Pipeline",
@@ -68,7 +72,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "A two-tier Flask and MySQL app where a git push goes all the way to a live deployment on AWS with no manual steps.",
         tags: ["Jenkins", "Docker", "Docker Compose", "AWS EC2", "Flask", "MySQL"],
-        link: GH + "/Jenkins-Project"
+        link: GH + "/Jenkins-Project",
+        cover: "jenkins.svg"
       },
       {
         title: "IT Helpdesk Platform",
@@ -76,7 +81,8 @@ const CATEGORIES = [
         type: "Team project",
         desc: "A ticketing system made of five small services. Tickets are shared fairly between agents, deadlines start automatically and every service deploys itself to Azure.",
         tags: [".NET 8", "React", "Kafka", "Docker", "Azure Container Apps"],
-        link: GH + "/it-helpdesk-platform"
+        link: GH + "/it-helpdesk-platform",
+        cover: "helpdesk.svg"
       },
       {
         title: "Linux Reference for DevOps",
@@ -84,7 +90,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "A beginner-friendly Linux guide I wrote while learning, with every command and flag explained and practice drills at the end of each section.",
         tags: ["Linux", "Bash"],
-        link: GH + "/The-ultimate-linux-cheatsheet-for-beginers"
+        link: GH + "/The-ultimate-linux-cheatsheet-for-beginers",
+        cover: "linux-ref.svg"
       }
     ]
   },
@@ -100,7 +107,8 @@ const CATEGORIES = [
         type: "Team project",
         desc: "A 3D Unity game where AI security drones and guards hunt the player. I built the drone AI: A* pathfinding on a navigation grid, a threat map that keeps drones out of the player's view, and drones that coordinate to shadow the player and raise alerts.",
         tags: ["Unity 6", "C#", "A* pathfinding", "Game AI", "Blender"],
-        link: GH + "/overgrowth"
+        link: GH + "/overgrowth",
+        cover: "overgrowth.svg"
       }
     ]
   },
@@ -116,7 +124,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "An ESP32 camera spots elephants with a MobileNetV2 model, logs each detection to Firebase and sends an instant Telegram alert.",
         tags: ["ESP32-CAM", "TensorFlow", "Firebase", "Telegram", "Python"],
-        link: GH + "/Elephant-Detection-System"
+        link: GH + "/Elephant-Detection-System",
+        cover: "elephant.svg"
       }
     ]
   },
@@ -132,7 +141,8 @@ const CATEGORIES = [
         type: "Team project",
         desc: "A messaging cluster that keeps going when a server crashes. The remaining servers elect a new leader on their own and no message is lost.",
         tags: ["Go", "gRPC", "ZooKeeper"],
-        link: GH + "/Distributed-Systems-P1-MsgEngine"
+        link: GH + "/Distributed-Systems-P1-MsgEngine",
+        cover: "messaging.svg"
       },
       {
         title: "Wi-Fi Driver Fix (QCA6174)",
@@ -140,7 +150,8 @@ const CATEGORIES = [
         type: "Personal project",
         desc: "Found why a Qualcomm Wi-Fi card kept dropping on enterprise networks in Linux and patched the ath10k driver. Reconnects went from 60–90 seconds to about 3–10.",
         tags: ["C", "Linux kernel", "Networking"],
-        link: GH + "/ath10k-qca6174-key-install-fix"
+        link: GH + "/ath10k-qca6174-key-install-fix",
+        cover: "wifi-fix.svg"
       }
     ]
   }
